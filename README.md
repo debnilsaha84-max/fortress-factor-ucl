@@ -1,0 +1,123 @@
+# The Fortress Effect — UEFA Champions League Home-Advantage Lab
+
+**An offline React probability investigation of home, draw and away outcomes across eleven UEFA Champions League seasons.**
+
+> **Research question:** How did home-win probability in the UCL group/league phase differ before, during and after the COVID-disrupted 2020/21 season?
+
+The Fortress Effect is a compact, interactive research website built for the Stanford Probability for AI website project. It lets readers filter season-level results, compare outcome probabilities, inspect confidence intervals and understand the limits of the dataset.
+
+## Project snapshot
+
+- **Competition:** UEFA Champions League
+- **Seasons:** 2015/16–2025/26
+- **Sample:** 1,152 group/league-phase match results
+- **Technology:** React, TypeScript, Recharts and local CSS
+- **Runtime:** Offline; the app makes no network requests
+- **Primary entry:** `App.tsx` (default export)
+
+## Main findings in this bundled sample
+
+| Period | Matches | Home wins | Draws | Away wins |
+| --- | ---: | ---: | ---: | ---: |
+| Before disruption (2015/16–2019/20) | 480 | 45.8% | 23.5% | 30.6% |
+| COVID-disrupted season (2020/21) | 96 | 41.7% | 20.8% | 37.5% |
+| Later seasons (2021/22–2025/26) | 576 | 49.7% | 17.4% | 33.0% |
+
+The 2020/21 home-win rate is **4.2 percentage points lower** than the pre-disruption baseline in this sample. This is a descriptive comparison, not proof that attendance caused the difference.
+
+## What the app explores
+
+1. Home-win, draw and away-win probabilities for the selected sample.
+2. Average home and away goals per match and their difference.
+3. Season-by-season outcome distributions.
+4. A comparison of pre-disruption, COVID-disrupted and later seasons.
+5. 95% Wilson confidence intervals around home-win proportions.
+6. The home-minus-away win-rate gap.
+
+The default view uses the group/league phase. This phase provides the most consistent home-and-away structure across the selected seasons. Finals and other knockout rounds are excluded from the primary comparison because the designated home team in a final may not be playing at its regular home stadium.
+
+## Data and provenance
+
+The local summary data was compiled from the public [OpenFootball Champions League repository](https://github.com/openfootball/champions-league), using its season result files from `2015-16/cl.txt` through `2025-26/cl.txt`.
+
+OpenFootball publishes the dataset under a [CC0 1.0 Universal dedication](https://github.com/openfootball/champions-league/blob/master/LICENSE.md). The project bundles only the compact season-level counts needed for the visualizations; it does not download data when the app runs.
+
+The season files contain 96 group-stage matches per season through 2023/24 and 144 league-phase matches per season in 2024/25 and 2025/26. The 2024/25 competition format change is a comparability consideration when interpreting pooled results.
+
+## Period definitions
+
+- **Before disruption:** 2015/16 through 2019/20.
+- **COVID-disrupted season:** 2020/21.
+- **Later seasons:** 2021/22 through 2025/26.
+
+The pandemic comparison is a **season-period proxy**, not a match-level spectator classification. The bundled result extract does not consistently include match attendance, stadium capacity restrictions, or verified neutral-venue status. Therefore, this project cannot directly test whether fans were present at a particular match or estimate the causal effect of spectators.
+
+Other factors—including team strength, travel conditions, neutral venues, competition format and changes in tactics—may affect match outcomes.
+
+## Method
+
+For a selected set of matches:
+
+- `Home win probability = home wins / matches`
+- `Draw probability = draws / matches`
+- `Away win probability = away wins / matches`
+- `Home goal edge = home goals per match − away goals per match`
+- `Home-away win gap = P(home win) − P(away win)`
+
+The app calculates a **95% Wilson confidence interval** for the observed home-win proportion. It also displays an approximate interval for the home-away win gap using the per-match outcome values (+1 for a home win, 0 for a draw, −1 for an away win).
+
+These intervals quantify sampling uncertainty under the chosen model; they do not remove bias, account for every confounder, or establish causality.
+
+## Run locally
+
+This repository includes a minimal Vite setup for local development.
+
+Requirements: Node.js 20 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+The production output is written to `dist/`. The app itself imports only React, Recharts and local project files. Vite and TypeScript are build-time tools.
+
+## Stanford project constraints
+
+The website is designed around the supplied assignment constraints:
+
+- Root-level `App.tsx` with a default export.
+- Application imports limited to React, Recharts and local files.
+- No `fetch`, XMLHttpRequest, WebSocket, EventSource, sendBeacon or dynamic imports.
+- No `require()`, `eval()`, cookies, browser storage, pop-up windows, script/iframe/object/embed elements.
+- No remote images, fonts, stylesheets or CSS `@import`.
+- Data and styling are bundled locally; no runtime network requests.
+- App source and bundled data are far below the assignment's stated 1 MB code and 5 MB data/image limits.
+
+Use the Stanford-provided checker and submission preview as the final authority before submitting.
+
+## Repository structure
+
+- `App.tsx` — main React application and default export
+- `data.ts` — locally bundled season-level match summaries and period labels
+- `styles.css` — responsive, locally bundled stylesheet
+- `package.json` — local development and build scripts
+- `tsconfig.json` — TypeScript configuration
+- `README.md` — project, data, method and limitation documentation
+
+## Data attribution
+
+OpenFootball — Champions League, public football match results:  
+https://github.com/openfootball/champions-league
+
+Data dedication: CC0 1.0 Universal.  
+https://github.com/openfootball/champions-league/blob/master/LICENSE.md
+
+---
+
+**The Fortress Effect** is an educational analysis project. Its findings are descriptive and should not be treated as a causal or predictive claim about any individual team's future performance.
