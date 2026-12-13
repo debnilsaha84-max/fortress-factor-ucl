@@ -1,0 +1,36 @@
+name: Build Stanford upload package
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check TypeScript
+        run: npm run typecheck
+      - name: Assemble Stanford upload ZIP
+        run: |
+          mkdir -p dist
+          zip -j dist/Fortress-Factor-UCL-Stanford.zip App.tsx data.ts styles.css
+          test -s dist/Fortress-Factor-UCL-Stanford.zip
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fortress-Factor-UCL-Stanford
+          path: dist/Fortress-Factor-UCL-Stanford.zip
+          if-no-files-found: error
+          retention-days: 30
