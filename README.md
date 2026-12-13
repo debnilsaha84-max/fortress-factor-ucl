@@ -68,10 +68,10 @@ The app calculates a **95% Wilson confidence interval** for the observed home-wi
 
 These intervals quantify sampling uncertainty under the chosen model; they do not remove bias, account for every confounder, or establish causality.
 
-## Use with the Stanford starter bundle
+## Bayesian model and evaluation\n\nThe model treats each match result as one of three categorical outcomes: home win (H), draw (D), or away win (A). It uses a symmetric Dirichlet(1, 1, 1) prior. For training counts \\(n_H,n_D,n_A\\), the posterior predictive probability is \\(P(k\\mid D)=(n_k+1)/(N+3)\\).\n\nThe chronological split uses 2015/16–2024/25 for model fitting (1,008 matches) and 2025/26 as a separate 144-match evaluation season. Test performance is reported with average log loss and the multiclass Brier score. Log loss is compared with a uniform 1/3–1/3–1/3 baseline. Lower scores indicate better probabilistic predictions.\n\n## Use with the Stanford starter bundle
 
 1. Open the Stanford starter project supplied with the assignment.
-2. Put `App.tsx`, `data.ts` and `styles.css` in the required application folder, keeping `App.tsx` at the root of that folder.
+2. Put `App.tsx`, `data.json`, `matches.json` and `styles.css` in the required application folder, keeping `App.tsx` at the root of that folder.
 3. Keep the `App.tsx` default export and the local-file imports unchanged.
 4. Run the starter bundle's provided checker (`node tools/check.mjs`) from the starter project root.
 5. Use the starter's preview/submission flow and resolve any checker messages before submitting.
@@ -99,7 +99,7 @@ An offline, interactive React study of UEFA Champions League home advantage acro
 ## Repository structure
 
 - `App.tsx` — main React application and default export
-- `data.ts` — locally bundled season-level match summaries and period labels
+- `data.json` — locally bundled season-level summaries and period labels\n- `matches.json` — match-level outcomes used for the Bayesian model and holdout evaluation
 - `styles.css` — responsive, locally bundled stylesheet
 - `package.json` — local development and build scripts
 - `tsconfig.json` — TypeScript configuration
