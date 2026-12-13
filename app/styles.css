@@ -67,3 +67,17 @@ footer{display:flex;justify-content:space-between;gap:12px;padding-top:18px;colo
 .empty-state{text-align:center;padding:35px;color:#9caf9f}
 @media(max-width:800px){.app-shell{padding:22px 15px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.period-grid{grid-template-columns:1fr}.method-panel,.source-panel{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.reset-button{grid-column:1/-1}.masthead{margin-bottom:27px}.panel-heading{align-items:flex-start}}
 @media(max-width:450px){.metric-card{padding:14px}.metric-value{font-size:28px}.filters{grid-template-columns:1fr}.reset-button{grid-column:auto}.filter-heading{align-items:flex-start;flex-direction:column}.section-title{align-items:flex-start}.hero h1{letter-spacing:-1.8px}.sample-size{font-size:9px}.panel{padding:16px}.chart-container{height:285px}footer{flex-direction:column}}
+
+.model-panel{border-color:#42664d;background:linear-gradient(145deg,#10251a,#0d1b14)}
+.model-explainer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:19px 0}
+.model-explainer>div,.model-prob-card,.evaluation-card{border:1px solid #304d3a;border-radius:10px;background:#0b1c14;padding:14px}
+.model-explainer b,.model-prob-card span,.evaluation-card span{display:block;color:#a6d9b2;font-size:10px;letter-spacing:.8px;margin-bottom:7px}
+.model-explainer span{display:block;color:#9fb2a3;font-size:11px;line-height:1.55}
+.model-prob-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.model-prob-card strong,.evaluation-card strong{display:block;color:#f0f6ef;font-size:27px;letter-spacing:-.8px}
+.model-prob-card small,.evaluation-card small{display:block;color:#8fa596;font-size:10px;margin-top:5px}
+.evaluation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.evaluation-card strong{font-size:24px}
+.model-footnote{margin-top:13px;padding:14px;background:#17271b;border-left:2px solid #82c99a;border-radius:8px;color:#aebfb1;font-size:11px;line-height:1.7}
+.model-footnote b{color:#e0e9df}
+@media(max-width:700px){.model-explainer,.model-prob-grid,.evaluation-grid{grid-template-columns:1fr}}
