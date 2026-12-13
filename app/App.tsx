@@ -20,6 +20,7 @@ const scoreBrier = (rows: MatchRecord[], probabilities: number[]) => rows.reduce
 const TEST_LOG_LOSS = scoreLogLoss(TEST, POSTERIOR_PREDICTIVE);
 const PRIOR_LOG_LOSS = scoreLogLoss(TEST, [1/3, 1/3, 1/3]);
 const TEST_BRIER = scoreBrier(TEST, POSTERIOR_PREDICTIVE);
+const PRIOR_BRIER = scoreBrier(TEST, [1/3, 1/3, 1/3]);
 
 type SeasonSummary = {
   season: string;
@@ -312,7 +313,7 @@ export default function App() {
           <div className="evaluation-card">
             <span>MULTICLASS BRIER SCORE</span>
             <strong>{TEST_BRIER.toFixed(3)}</strong>
-            <small>Mean squared probability error · lower is better</small>
+            <small>Uniform baseline: {PRIOR_BRIER.toFixed(3)} · lower is better</small>
           </div>
         </div>
         <div className="model-footnote">
