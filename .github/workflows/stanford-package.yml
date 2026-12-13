@@ -1,4 +1,4 @@
-name: Stanford upload validation and package
+name: Stanford rule-mirror validation and package
 
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
           node-version: 22
       - name: Install starter dependencies
         run: npm install --no-audit --no-fund
-      - name: Run Stanford starter checker
+      - name: Run local mirror of Stanford starter checks
         run: node tools/check.mjs app
       - name: Assemble Stanford upload ZIP
         run: |
