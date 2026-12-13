@@ -1,0 +1,305 @@
+import React, { useMemo, useState } from "react";
+import {
+  Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer,
+  Tooltip, XAxis, YAxis
+} from "recharts";
+import { PERIODS, SEASONS, type SeasonSummary } from "./data";
+import "./styles.css";
+
+type Totals = {
+  matches: number;
+  homeWins: number;
+  draws: number;
+  awayWins: number;
+  homeGoals: number;
+  awayGoals: number;
+};
+
+const emptyTotals = (): Totals => ({
+  matches: 0, homeWins: 0, draws: 0, awayWins: 0, homeGoals: 0, awayGoals: 0
+});
+
+const aggregate = (rows: SeasonSummary[]): Totals => rows.reduce((a, r) => ({
+  matches: a.matches + r.matches,
+  homeWins: a.homeWins + r.homeWins,
+  draws: a.draws + r.draws,
+  awayWins: a.awayWins + r.awayWins,
+  homeGoals: a.homeGoals + r.homeGoals,
+  awayGoals: a.awayGoals + r.awayGoals
+}), emptyTotals());
+
+const rate = (x: number, n: number) => n ? x / n : 0;
+const percent = (x: number, n: number) => (rate(x, n) * 100).toFixed(1) + "%";
+
+function wilson(successes: number, total: number): [number, number] {
+  if (!total) return [0, 0];
+  const z = 1.96;
+  const p = successes / total;
+  const z2 = z * z;
+  const denominator = 1 + z2 / total;
+  const center = (p + z2 / (2 * total)) / denominator;
+  const margin = z * Math.sqrt((p * (1 - p) + z2 / (4 * total)) / total) / denominator;
+  return [(center - margin) * 100, (center + margin) * 100];
+}
+
+function homeAwayGap(t: Totals) {
+  if (!t.matches) return { estimate: 0, low: 0, high: 0 };
+  const home = t.homeWins / t.matches;
+  const away = t.awayWins / t.matches;
+  const estimate = (home - away) * 100;
+  // Per match: +1 home win, 0 draw, -1 away win.
+  const variance = Math.max(0, home + away - Math.pow(home - away, 2));
+  const standardError = Math.sqrt(variance / t.matches) * 100;
+  return { estimate, low: estimate - 1.96 * standardError, high: estimate + 1.96 * standardError };
+}
+
+export default function App() {
+  const [periodFilter, setPeriodFilter] = useState("all");
+  const [seasonFilter, setSeasonFilter] = useState("all");
+
+  const selected = useMemo(() => SEASONS.filter(row =>
+    (periodFilter === "all" || String(row.period) === periodFilter) &&
+    (seasonFilter === "all" || row.season === seasonFilter)
+  ), [periodFilter, seasonFilter]);
+
+  const totals = useMemo(() => aggregate(selected), [selected]);
+  const [homeLow, homeHigh] = wilson(totals.homeWins, totals.matches);
+  const homeGoalsPerMatch = rate(totals.homeGoals, totals.matches);
+  const awayGoalsPerMatch = rate(totals.awayGoals, totals.matches);
+
+  const chartRows = useMemo(() => selected.slice()
+    .sort((a, b) => a.season.localeCompare(b.season))
+    .map(row => ({
+      season: row.season,
+      home: rate(row.homeWins, row.matches),
+      draw: rate(row.draws, row.matches),
+      away: rate(row.awayWins, row.matches)
+    })), [selected]);
+
+  const comparison = useMemo(() => PERIODS.map(period => {
+    const t = aggregate(SEASONS.filter(row => row.period === period.id));
+    const [low, high] = wilson(t.homeWins, t.matches);
+    return {
+      ...period, ...t,
+      homeRate: rate(t.homeWins, t.matches),
+      gap: homeAwayGap(t),
+      low, high
+    };
+  }), []);
+
+  const before = comparison.find(p => p.id === 0);
+  const covid = comparison.find(p => p.id === 1);
+  const covidVsBefore = before && covid ? (covid.homeRate - before.homeRate) * 100 : 0;
+
+  return (
+    <main className="app-shell">
+      <header className="hero">
+        <div className="masthead">
+          <div className="monogram">FF</div>
+          <div className="masthead-name">FOOTBALL PROBABILITY PROJECT</div>
+          <div className="masthead-season">UEFA CHAMPIONS LEAGUE</div>
+        </div>
+        <div className="eyebrow">THE FORTRESS EFFECT</div>
+        <h1>Did home advantage<br /><span>change during COVID?</span></h1>
+        <p className="hero-copy">
+          An 11-season probability investigation of UEFA Champions League home,
+          draw and away results — comparing seasons before, during and after
+          COVID disruption.
+        </p>
+        <div className="hero-meta">
+          <span className="status-dot" /> OFFLINE RESEARCH APP <b>·</b>
+          1,152 MATCHES <b>·</b> 2015/16–2025/26
+        </div>
+      </header>
+
+      <section className="filters-panel">
+        <div className="filter-heading">
+          <div>
+            <div className="eyebrow">EXPLORE THE SAMPLE</div>
+            <h2>Choose a period or season</h2>
+          </div>
+          <div className="local-tag">All analysis runs locally</div>
+        </div>
+        <div className="filters">
+          <label>Time period
+            <select value={periodFilter} onChange={event => setPeriodFilter(event.target.value)}>
+              <option value="all">All periods</option>
+              {PERIODS.map(p => <option key={p.id} value={String(p.id)}>{p.label}</option>)}
+            </select>
+          </label>
+          <label>UCL season
+            <select value={seasonFilter} onChange={event => setSeasonFilter(event.target.value)}>
+              <option value="all">All seasons</option>
+              {SEASONS.map(s => <option key={s.season} value={s.season}>{s.season}</option>)}
+            </select>
+          </label>
+          <button className="reset-button" onClick={() => { setPeriodFilter("all"); setSeasonFilter("all"); }}>
+            Reset filters
+          </button>
+        </div>
+      </section>
+
+      <section className="section-title">
+        <div><div className="eyebrow">01 / THE SCOREBOARD</div><h2>Home advantage, quantified</h2></div>
+        <span className="sample-size">n = {totals.matches.toLocaleString()} matches</span>
+      </section>
+
+      <section className="metric-grid">
+        <article className="metric-card featured">
+          <div className="metric-label">HOME WIN PROBABILITY</div>
+          <div className="metric-value">{percent(totals.homeWins, totals.matches)}</div>
+          <div className="metric-foot">95% Wilson interval: {homeLow.toFixed(1)}–{homeHigh.toFixed(1)}%</div>
+        </article>
+        <article className="metric-card">
+          <div className="metric-label">DRAW PROBABILITY</div>
+          <div className="metric-value">{percent(totals.draws, totals.matches)}</div>
+          <div className="metric-foot">{totals.draws.toLocaleString()} drawn matches</div>
+        </article>
+        <article className="metric-card">
+          <div className="metric-label">AWAY WIN PROBABILITY</div>
+          <div className="metric-value">{percent(totals.awayWins, totals.matches)}</div>
+          <div className="metric-foot">{totals.awayWins.toLocaleString()} away wins</div>
+        </article>
+        <article className="metric-card">
+          <div className="metric-label">HOME GOAL ADVANTAGE</div>
+          <div className="metric-value">
+            {homeGoalsPerMatch - awayGoalsPerMatch >= 0 ? "+" : ""}
+            {(homeGoalsPerMatch - awayGoalsPerMatch).toFixed(2)}
+          </div>
+          <div className="metric-foot">
+            {homeGoalsPerMatch.toFixed(2)} home vs {awayGoalsPerMatch.toFixed(2)} away goals / match
+          </div>
+        </article>
+      </section>
+
+      <section className="panel chart-panel">
+        <div className="panel-heading">
+          <div>
+            <div className="eyebrow">02 / SEASON-BY-SEASON</div>
+            <h2>How match outcomes are distributed</h2>
+            <p>Each column shows the share of home wins, draws and away wins in that season.</p>
+          </div>
+          <span className="chart-note">100% of selected matches</span>
+        </div>
+        {chartRows.length > 0 ? (
+          <div className="chart-container">
+            <ResponsiveContainer width="100%" height={320}>
+              <BarChart data={chartRows} margin={{ top: 14, right: 12, left: 0, bottom: 10 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#263b34" />
+                <XAxis dataKey="season" tick={{ fill: "#9daf9f", fontSize: 11 }} axisLine={{ stroke: "#40594d" }} tickLine={false} />
+                <YAxis domain={[0, 1]} tickFormatter={value => Math.round(value * 100) + "%"} tick={{ fill: "#9daf9f", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <Tooltip
+                  formatter={(value, name) => [(Number(value) * 100).toFixed(1) + "%", String(name)]}
+                  labelFormatter={label => "Season " + label}
+                />
+                <Legend wrapperStyle={{ fontSize: 12, color: "#c1cec4" }} />
+                <Bar dataKey="home" name="Home win" stackId="result" fill="#78c99b" />
+                <Bar dataKey="draw" name="Draw" stackId="result" fill="#d9b36a" />
+                <Bar dataKey="away" name="Away win" stackId="result" fill="#7d9bb7" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        ) : <div className="empty-state">No matches match these filters.</div>}
+        <div className="chart-caption">
+          <span>↗</span> Home win = home team scored more goals. Draw = equal score. Away win = away team scored more goals.
+        </div>
+      </section>
+
+      <section className="panel comparison-panel">
+        <div className="panel-heading">
+          <div>
+            <div className="eyebrow">03 / THE COVID-DISRUPTION COMPARISON</div>
+            <h2>Before, during and after</h2>
+            <p>Reference comparison across the complete 2015/16–2025/26 dataset.</p>
+          </div>
+        </div>
+        <div className="period-grid">
+          {comparison.map(card => (
+            <article className={"period-card period-" + card.id} key={card.id}>
+              <div className="period-title">{card.label}</div>
+              <div className="period-subtitle">{card.description}</div>
+              <div className="period-probability">{percent(card.homeWins, card.matches)}</div>
+              <div className="period-caption">Home wins · {card.matches.toLocaleString()} matches</div>
+              <div className="rate-track"><span style={{ width: (card.homeRate * 100) + "%" }} /></div>
+              <div className="period-detail">
+                <span>Home / Draw / Away</span>
+                <b>{card.homeWins} / {card.draws} / {card.awayWins}</b>
+              </div>
+              <div className="period-detail">
+                <span>Home-win 95% CI</span>
+                <b>{card.low.toFixed(1)}–{card.high.toFixed(1)}%</b>
+              </div>
+              <div className="period-detail">
+                <span>Home − away win gap</span>
+                <b>{card.gap.estimate >= 0 ? "+" : ""}{card.gap.estimate.toFixed(1)} pp</b>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="observation">
+          <div className="eyebrow">A FIRST LOOK AT THE DIFFERENCE</div>
+          <p>
+            In the 2020/21 group stage, the home-win rate was
+            <strong> {Math.abs(covidVsBefore).toFixed(1)} percentage points {covidVsBefore < 0 ? "lower" : "higher"}</strong>
+            {" "}than the 2015/16–2019/20 baseline. This is a descriptive difference, not an estimate of the causal effect of spectators.
+          </p>
+        </div>
+      </section>
+
+      <section className="panel method-panel">
+        <div className="method-main">
+          <div className="eyebrow">04 / HOW TO READ THE PROBABILITIES</div>
+          <h2>What does “home advantage” mean here?</h2>
+          <p>
+            Home advantage is described using the probability of a home win compared
+            with the probabilities of a draw and an away win. We also calculate
+            the difference between the home-win and away-win rates.
+          </p>
+          <div className="formula">Home-win gap = P(Home win) − P(Away win)</div>
+          <p>
+            The home-win interval is a 95% Wilson confidence interval. It expresses
+            sampling uncertainty around the observed home-win rate; it does not
+            account for every source of bias in the comparison.
+          </p>
+        </div>
+        <aside className="limitation">
+          <div className="eyebrow">IMPORTANT DATA LIMITATION</div>
+          <h3>This is a pandemic-period proxy — not attendance data.</h3>
+          <p>
+            The bundled OpenFootball match-result extract includes teams and scores,
+            but it does not consistently provide match-by-match crowd attendance
+            or verified empty-stadium status.
+          </p>
+          <p>
+            The app compares the COVID-disrupted 2020/21 season with surrounding
+            periods. It cannot prove that spectators caused a change in results.
+            Team strength, travel restrictions, neutral venues and competition-format
+            changes may also matter.
+          </p>
+        </aside>
+      </section>
+
+      <section className="source-panel">
+        <div>
+          <div className="eyebrow">DATA PROVENANCE</div>
+          <h2>Eleven seasons of UCL results</h2>
+          <p>
+            1,152 group/league-phase matches from 2015/16 through 2025/26.
+            The main analysis uses this phase because it provides the most
+            comparable home-and-away structure across the selected seasons.
+          </p>
+        </div>
+        <div className="source-links">
+          <a href="https://github.com/openfootball/champions-league">OpenFootball · Champions League data</a>
+          <a href="https://github.com/openfootball/champions-league/blob/master/LICENSE.md">OpenFootball data licence · CC0 1.0</a>
+          <a href="https://www.uefa.com/uefachampionsleague/">UEFA Champions League</a>
+        </div>
+      </section>
+
+      <footer>
+        <span>THE FORTRESS EFFECT · UCL HOME-ADVANTAGE LAB</span>
+        <span>Offline React app · No network requests by the application</span>
+      </footer>
+    </main>
+  );
+}
