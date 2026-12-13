@@ -4,6 +4,22 @@ import {
   Tooltip, XAxis, YAxis
 } from "recharts";
 import projectData from "./data.json";
+import matchData from "./matches.json";
+
+type MatchRecord = { season: string; outcome: "H" | "D" | "A"; homeGoals: number; awayGoals: number };
+const MATCHES = matchData as MatchRecord[];
+const OUTCOMES: Array<"H" | "D" | "A"> = ["H", "D", "A"];
+const TRAIN = MATCHES.filter(match => match.season !== "2025/26");
+const TEST = MATCHES.filter(match => match.season === "2025/26");
+const TRAIN_COUNTS = OUTCOMES.map(outcome => TRAIN.filter(match => match.outcome === outcome).length);
+const TEST_COUNTS = OUTCOMES.map(outcome => TEST.filter(match => match.outcome === outcome).length);
+const ALPHA = 1;
+const POSTERIOR_PREDICTIVE = TRAIN_COUNTS.map(count => (count + ALPHA) / (TRAIN.length + 3 * ALPHA));
+const scoreLogLoss = (rows: MatchRecord[], probabilities: number[]) => -rows.reduce((sum, row) => sum + Math.log(probabilities[OUTCOMES.indexOf(row.outcome)]), 0) / rows.length;
+const scoreBrier = (rows: MatchRecord[], probabilities: number[]) => rows.reduce((sum, row) => sum + OUTCOMES.reduce((inner, outcome, i) => inner + Math.pow(probabilities[i] - (row.outcome === outcome ? 1 : 0), 2), 0), 0) / rows.length;
+const TEST_LOG_LOSS = scoreLogLoss(TEST, POSTERIOR_PREDICTIVE);
+const PRIOR_LOG_LOSS = scoreLogLoss(TEST, [1/3, 1/3, 1/3]);
+const TEST_BRIER = scoreBrier(TEST, POSTERIOR_PREDICTIVE);
 
 type SeasonSummary = {
   season: string;
@@ -259,9 +275,55 @@ export default function App() {
         </div>
       </section>
 
+      <section className="panel model-panel">
+        <div className="panel-heading">
+          <div>
+            <div className="eyebrow">04 / BAYESIAN CATEGORICAL MODEL</div>
+            <h2>From observed outcomes to predictive probabilities</h2>
+            <p>A Dirichlet–categorical model learns the probabilities of a home win, draw and away win from earlier UCL seasons.</p>
+          </div>
+          <span className="chart-note">Chronological holdout · 2025/26</span>
+        </div>
+        <div className="model-explainer">
+          <div><b>Likelihood</b><span>Match outcomes follow a categorical distribution with probabilities for H, D and A.</span></div>
+          <div><b>Prior</b><span>Symmetric Dirichlet(1, 1, 1), giving equal prior weight to all three outcomes.</span></div>
+          <div><b>Posterior predictive</b><span>(training count + 1) / (training matches + 3).</span></div>
+        </div>
+        <div className="model-prob-grid">
+          {OUTCOMES.map((outcome, i) => (
+            <article className="model-prob-card" key={outcome}>
+              <span>{outcome === "H" ? "HOME WIN" : outcome === "D" ? "DRAW" : "AWAY WIN"}</span>
+              <strong>{(POSTERIOR_PREDICTIVE[i] * 100).toFixed(1)}%</strong>
+              <small>Training count: {TRAIN_COUNTS[i]}</small>
+            </article>
+          ))}
+        </div>
+        <div className="evaluation-grid">
+          <div className="evaluation-card">
+            <span>TEST LOG LOSS</span>
+            <strong>{TEST_LOG_LOSS.toFixed(3)}</strong>
+            <small>Lower is better · 2025/26, n = {TEST.length}</small>
+          </div>
+          <div className="evaluation-card">
+            <span>UNIFORM PRIOR BASELINE</span>
+            <strong>{PRIOR_LOG_LOSS.toFixed(3)}</strong>
+            <small>Equal 33.3% probability for each outcome</small>
+          </div>
+          <div className="evaluation-card">
+            <span>MULTICLASS BRIER SCORE</span>
+            <strong>{TEST_BRIER.toFixed(3)}</strong>
+            <small>Mean squared probability error · lower is better</small>
+          </div>
+        </div>
+        <div className="model-footnote">
+          <b>Evaluation design:</b> The model is fitted using 1,008 matches from 2015/16–2024/25. The subsequent 144 matches from 2025/26 are evaluated separately and are not used to estimate the model probabilities. Log loss is compared with a uniform 1/3–1/3–1/3 baseline.
+          <br /><b>Observed test outcomes:</b> {TEST_COUNTS[0]} home wins, {TEST_COUNTS[1]} draws and {TEST_COUNTS[2]} away wins.
+        </div>
+      </section>
+
       <section className="panel method-panel">
         <div className="method-main">
-          <div className="eyebrow">04 / HOW TO READ THE PROBABILITIES</div>
+          <div className="eyebrow">05 / HOW TO READ THE PROBABILITIES</div>
           <h2>What does “home advantage” mean here?</h2>
           <p>
             Home advantage is described using the probability of a home win compared
@@ -270,7 +332,7 @@ export default function App() {
           </p>
           <div className="formula">Home-win gap = P(Home win) − P(Away win)</div>
           <p>
-            The home-win interval is a 95% Wilson confidence interval. It expresses
+            A symmetric Dirichlet(1, 1, 1) prior is updated with training match counts. The posterior predictive probability for each outcome is (count + 1) / (N + 3). The home-win interval is a 95% Wilson confidence interval. It expresses
             sampling uncertainty around the observed home-win rate; it does not
             account for every source of bias in the comparison.
           </p>
