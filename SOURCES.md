@@ -2,7 +2,7 @@
 
 ## Dataset
 
-- **OpenFootball — UEFA Champions League results.** Season result files from `2015-16/cl.txt` through `2025-26/cl.txt`, used to aggregate group/league-phase match outcomes and goals by season.
+- **OpenFootball — UEFA Champions League results.** Season result files from `2015-16/cl.txt` through `2025-26/cl.txt`, used to compile the group/league-phase match outcomes and goals in both `app/data.json` and `app/matches.json`.
 - Repository: https://github.com/openfootball/champions-league
 - Data licence: CC0 1.0 Universal dedication, as stated in the source repository's LICENSE.md: https://github.com/openfootball/champions-league/blob/master/LICENSE.md
 
