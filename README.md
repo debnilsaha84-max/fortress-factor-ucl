@@ -1,6 +1,6 @@
 # The Fortress Effect — UEFA Champions League Home-Advantage Lab
 
-**An offline React probability investigation of home, draw and away outcomes across eleven UEFA Champions League seasons.**
+**An offline, interactive React study of UEFA Champions League home advantage across 1,152 matches and eleven seasons (2015/16–2025/26).**
 
 > **Research question:** How did home-win probability in the UCL group/league phase differ before, during and after the COVID-disrupted 2020/21 season?
 
@@ -68,24 +68,15 @@ The app calculates a **95% Wilson confidence interval** for the observed home-wi
 
 These intervals quantify sampling uncertainty under the chosen model; they do not remove bias, account for every confounder, or establish causality.
 
-## Run locally
+## Use with the Stanford starter bundle
 
-This repository includes a minimal Vite setup for local development.
+1. Open the Stanford starter project supplied with the assignment.
+2. Put `App.tsx`, `data.ts` and `styles.css` in the required application folder, keeping `App.tsx` at the root of that folder.
+3. Keep the `App.tsx` default export and the local-file imports unchanged.
+4. Run the starter bundle's provided checker (`node tools/check.mjs`) from the starter project root.
+5. Use the starter's preview/submission flow and resolve any checker messages before submitting.
 
-Requirements: Node.js 20 or later.
-
-```bash
-npm install
-npm run dev
-```
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-The production output is written to `dist/`. The app itself imports only React, Recharts and local project files. Vite and TypeScript are build-time tools.
+The Stanford starter provides the execution environment. This repository intentionally does not add a standalone HTML page or external runtime service.
 
 ## Stanford project constraints
 
@@ -100,6 +91,10 @@ The website is designed around the supplied assignment constraints:
 - App source and bundled data are far below the assignment's stated 1 MB code and 5 MB data/image limits.
 
 Use the Stanford-provided checker and submission preview as the final authority before submitting.
+
+## Short project description
+
+An offline, interactive React study of UEFA Champions League home advantage across 1,152 matches and eleven seasons (2015/16–2025/26), comparing home-win probabilities before, during and after the COVID-disrupted 2020/21 season.
 
 ## Repository structure
 
