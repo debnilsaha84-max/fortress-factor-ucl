@@ -1,4 +1,4 @@
-name: Build Stanford upload package
+name: Stanford upload validation and package
 
 on:
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  package:
+  validate-and-package:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -18,14 +18,16 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Install dependencies
+      - name: Install starter dependencies
         run: npm install --no-audit --no-fund
-      - name: Check TypeScript
-        run: npm run typecheck
+      - name: Run Stanford starter checker
+        run: node tools/check.mjs app
       - name: Assemble Stanford upload ZIP
         run: |
           mkdir -p dist
-          zip -j dist/Fortress-Factor-UCL-Stanford.zip App.tsx data.ts styles.css
+          cd app
+          zip -r ../dist/Fortress-Factor-UCL-Stanford.zip .
+          cd ..
           test -s dist/Fortress-Factor-UCL-Stanford.zip
       - name: Upload package artifact
         uses: actions/upload-artifact@v4
