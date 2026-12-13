@@ -15,7 +15,7 @@ This note records the work completed so far for the Probability for AI project.
 - Aggregated published OpenFootball UCL season results into season-level counts for the app.
 - Implemented the React dashboard, local data representation, filters, probability summaries, confidence intervals, chart, and explanatory limitations.
 - Drafted project documentation and checked the app against the supplied Stanford website rules.
-- Added an automated GitHub workflow that runs the supplied starter checker and packages the `app/` folder.
+- Added an automated GitHub workflow that runs a local mirror of the starter checker rules and packages the `app/` folder.
 
 ## Important methodological status
 
