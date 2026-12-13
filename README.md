@@ -38,9 +38,9 @@ The default view uses the group/league phase. This phase provides the most consi
 
 ## Data and provenance
 
-The local summary data was compiled from the public [OpenFootball Champions League repository](https://github.com/openfootball/champions-league), using its season result files from `2015-16/cl.txt` through `2025-26/cl.txt`.
+The local season summaries and match-level outcomes were compiled from the public [OpenFootball Champions League repository](https://github.com/openfootball/champions-league), using its season result files from `2015-16/cl.txt` through `2025-26/cl.txt`.
 
-OpenFootball publishes the dataset under a [CC0 1.0 Universal dedication](https://github.com/openfootball/champions-league/blob/master/LICENSE.md). The project bundles only the compact season-level counts needed for the visualizations; it does not download data when the app runs.
+OpenFootball publishes the dataset under a [CC0 1.0 Universal dedication](https://github.com/openfootball/champions-league/blob/master/LICENSE.md). The project bundles compact season summaries in `app/data.json` and match-level outcomes in `app/matches.json`; it does not download data when the app runs.
 
 The season files contain 96 group-stage matches per season through 2023/24 and 144 league-phase matches per season in 2024/25 and 2025/26. The 2024/25 competition format change is a comparability consideration when interpreting pooled results.
 
