@@ -3,7 +3,20 @@ import {
   Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer,
   Tooltip, XAxis, YAxis
 } from "recharts";
-import { PERIODS, SEASONS, type SeasonSummary } from "./data";
+import projectData from "./data.json";
+
+type SeasonSummary = {
+  season: string;
+  period: 0 | 1 | 2;
+  matches: number;
+  homeWins: number;
+  draws: number;
+  awayWins: number;
+  homeGoals: number;
+  awayGoals: number;
+};
+const PERIODS = projectData.periods;
+const SEASONS = projectData.seasons as SeasonSummary[];
 import "./styles.css";
 
 type Totals = {
@@ -186,13 +199,13 @@ export default function App() {
             <ResponsiveContainer width="100%" height={320}>
               <BarChart data={chartRows} margin={{ top: 14, right: 12, left: 0, bottom: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#263b34" />
-                <XAxis dataKey="season" tick={{ fill: "#9daf9f", fontSize: 11 }} axisLine={{ stroke: "#40594d" }} tickLine={false} />
-                <YAxis domain={[0, 1]} tickFormatter={value => Math.round(value * 100) + "%"} tick={{ fill: "#9daf9f", fontSize: 11 }} axisLine={false} tickLine={false} />
-                <Tooltip
+                <XAxis dataKey="season" tick={{ fill: "#9daf9f", fontSize: 16 }} axisLine={{ stroke: "#40594d" }} tickLine={false} />
+                <YAxis domain={[0, 1]} tickFormatter={value => Math.round(value * 100) + "%"} tick={{ fill: "#9daf9f", fontSize: 16 }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={{ fontSize: 16 }}
                   formatter={(value, name) => [(Number(value) * 100).toFixed(1) + "%", String(name)]}
                   labelFormatter={label => "Season " + label}
                 />
-                <Legend wrapperStyle={{ fontSize: 12, color: "#c1cec4" }} />
+                <Legend wrapperStyle={{ fontSize: 16, color: "#c1cec4" }} />
                 <Bar dataKey="home" name="Home win" stackId="result" fill="#78c99b" />
                 <Bar dataKey="draw" name="Draw" stackId="result" fill="#d9b36a" />
                 <Bar dataKey="away" name="Away win" stackId="result" fill="#7d9bb7" radius={[4, 4, 0, 0]} />
