@@ -19,6 +19,7 @@
   },
   "include": [
     "App.tsx",
-    "data.ts"
+    "data.ts",
+    "styles.d.ts"
   ]
 }
