@@ -20,6 +20,8 @@
   "include": [
     "App.tsx",
     "data.ts",
-    "styles.d.ts"
+    "styles.d.ts",
+    "app/**/*.tsx",
+    "app/**/*.ts"
   ]
 }
