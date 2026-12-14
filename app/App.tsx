@@ -91,9 +91,14 @@ export default function App() {
   const [seasonFilter, setSeasonFilter] = useState("all");
 
   const selected = useMemo(() => SEASONS.filter(row =>
-    (periodFilter === "all" || String(row.period) === periodFilter) &&
-    (seasonFilter === "all" || row.season === seasonFilter)
+    (seasonFilter !== "all"
+      ? row.season === seasonFilter
+      : periodFilter === "all" || String(row.period) === periodFilter)
   ), [periodFilter, seasonFilter]);
+
+  const availableSeasons = useMemo(() => SEASONS.filter(row =>
+    periodFilter === "all" || String(row.period) === periodFilter
+  ), [periodFilter]);
 
   const totals = useMemo(() => aggregate(selected), [selected]);
   const [homeLow, homeHigh] = wilson(totals.homeWins, totals.matches);
@@ -155,7 +160,7 @@ export default function App() {
         </div>
         <div className="filters">
           <label>Time period
-            <select value={periodFilter} onChange={event => setPeriodFilter(event.target.value)}>
+            <select value={periodFilter} onChange={event => { setPeriodFilter(event.target.value); setSeasonFilter("all"); }}>
               <option value="all">All periods</option>
               {PERIODS.map(p => <option key={p.id} value={String(p.id)}>{p.label}</option>)}
             </select>
@@ -163,7 +168,7 @@ export default function App() {
           <label>UCL season
             <select value={seasonFilter} onChange={event => setSeasonFilter(event.target.value)}>
               <option value="all">All seasons</option>
-              {SEASONS.map(s => <option key={s.season} value={s.season}>{s.season}</option>)}
+              {availableSeasons.map(s => <option key={s.season} value={s.season}>{s.season}</option>)}
             </select>
           </label>
           <button className="reset-button" onClick={() => { setPeriodFilter("all"); setSeasonFilter("all"); }}>
@@ -358,8 +363,15 @@ export default function App() {
           <p>
             The app compares the COVID-disrupted 2020/21 season with surrounding
             periods. It cannot prove that spectators caused a change in results.
-            Team strength, travel restrictions, neutral venues and competition-format
-            changes may also matter.
+            Team strength, travel restrictions and neutral venues may also matter.
+          </p>
+          <p>
+            The UEFA Champions League introduced a new league-phase format in
+            2024/25, replacing the traditional group stage. Although both formats
+            provide home and away match outcomes, differences in competition
+            structure and scheduling may influence the distribution of results.
+            Therefore, comparisons involving later seasons should be interpreted
+            with this structural change in mind.
           </p>
         </aside>
       </section>
