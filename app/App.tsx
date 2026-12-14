@@ -231,6 +231,8 @@ export default function App() {
                 <XAxis dataKey="season" tick={{ fill: "#9daf9f", fontSize: 16 }} axisLine={{ stroke: "#40594d" }} tickLine={false} />
                 <YAxis domain={[0, 1]} tickFormatter={value => Math.round(value * 100) + "%"} tick={{ fill: "#9daf9f", fontSize: 16 }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={{ fontSize: 16 }}
+                  labelStyle={{ fontWeight: 800, color: "#14251b" }}
+                  itemStyle={{ color: "#243b2d" }}
                   formatter={(value, name) => [(Number(value) * 100).toFixed(1) + "%", String(name)]}
                   labelFormatter={label => "Season " + label}
                 />
