@@ -67,3 +67,9 @@ footer{display:flex;justify-content:space-between;gap:12px;padding-top:18px;colo
 .empty-state{text-align:center;padding:35px;color:#9caf9f}
 @media(max-width:800px){.app-shell{padding:22px 15px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.period-grid{grid-template-columns:1fr}.method-panel,.source-panel{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.reset-button{grid-column:1/-1}.masthead{margin-bottom:27px}.panel-heading{align-items:flex-start}}
 @media(max-width:450px){.metric-card{padding:14px}.metric-value{font-size:28px}.filters{grid-template-columns:1fr}.reset-button{grid-column:auto}.filter-heading{align-items:flex-start;flex-direction:column}.section-title{align-items:flex-start}.hero h1{letter-spacing:-1.8px}.sample-size{font-size:9px}.panel{padding:16px}.chart-container{height:420px;margin-bottom:20px}.chart-caption{margin-top:24px}footer{flex-direction:column}}
+
+.chart-legend-key{display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex:0 0 auto;margin-left:16px;padding:10px 12px;border:1px solid #2c4939;border-radius:10px;background:#0b1c14;color:#c1cec4;font-size:11px;line-height:1.2}
+.chart-legend-key>span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.legend-swatch{display:inline-block;width:10px;height:10px;border-radius:2px}
+.legend-swatch.home{background:#78c99b}.legend-swatch.draw{background:#d9b36a}.legend-swatch.away{background:#7d9bb7}
+@media(max-width:450px){.chart-panel>.panel-heading{display:flex;align-items:flex-start;gap:8px}.chart-panel>.panel-heading>div{min-width:0;flex:1}.chart-legend-key{margin:0;padding:8px;font-size:10px;gap:7px}}
