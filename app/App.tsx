@@ -327,6 +327,7 @@ export default function App() {
         <div className="model-footnote">
           <b>Evaluation design:</b> The model is fitted using 1,008 matches from 2015/16–2024/25. The subsequent 144 matches from 2025/26 are evaluated separately and are not used to estimate the model probabilities. The log-likelihood score is the sum of log₁₀ predicted probabilities; higher scores are better. Mean log loss is the average negative natural-log probability per match (nats); lower is better. Both are compared with a uniform 1/3–1/3–1/3 baseline.
           <br /><b>Observed test outcomes:</b> {TEST_COUNTS[0]} home wins, {TEST_COUNTS[1]} draws and {TEST_COUNTS[2]} away wins.
+          <p className="model-interpretation">The Bayesian model achieved better predictive performance than the uniform baseline, producing lower log loss and Brier scores. This suggests that historical outcome frequencies provide useful predictive information compared with assigning equal probabilities to all three outcomes. However, this evaluation does not establish that the model is optimal or that its predictions will generalise equally well to future seasons.</p>
         </div>
       </section>
 
