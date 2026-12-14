@@ -88,3 +88,9 @@ footer{display:flex;justify-content:space-between;gap:12px;padding-top:18px;colo
 .conclusion-panel h2{font-size:24px;margin:9px 0 13px;color:#eef5ec}
 .conclusion-panel p{max-width:980px;color:#b7c7ba;font-size:13px;line-height:1.8;margin:10px 0}
 @media(max-width:450px){.conclusion-panel{padding:18px}}
+
+.chart-legend-key{display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex:0 0 auto;margin-left:16px;padding:10px 12px;border:1px solid #2c4939;border-radius:10px;background:#0b1c14;color:#c1cec4;font-size:11px;line-height:1.2}
+.chart-legend-key>span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.legend-swatch{display:inline-block;width:10px;height:10px;border-radius:2px}
+.legend-swatch.home{background:#78c99b}.legend-swatch.draw{background:#d9b36a}.legend-swatch.away{background:#7d9bb7}
+@media(max-width:450px){.chart-panel>.panel-heading{display:flex;align-items:flex-start;gap:8px}.chart-panel>.panel-heading>div:first-child{min-width:0;flex:1}.chart-legend-key{margin:0;padding:8px;font-size:10px;gap:7px}}
