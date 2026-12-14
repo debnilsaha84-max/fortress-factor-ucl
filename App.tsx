@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import {
-  Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer,
+  Bar, BarChart, CartesianGrid, ResponsiveContainer,
   Tooltip, XAxis, YAxis
 } from "recharts";
 import { PERIODS, SEASONS, type SeasonSummary } from "./data";
