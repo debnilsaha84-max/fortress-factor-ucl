@@ -355,6 +355,29 @@ export default function App() {
         </aside>
       </section>
 
+      <section className="panel conclusion-panel">
+        <div className="eyebrow">06 / CONCLUSION</div>
+        <h2>What does the evidence suggest?</h2>
+        <p>
+          Across the 1,152 UEFA Champions League matches examined, home teams won
+          more often than away teams, supporting the presence of a home advantage
+          in the overall sample. The home-win rate was lower during the 2020/21
+          COVID-disrupted season than in the preceding seasons, while it rose again
+          in the later period. This pattern is consistent with a possible weakening
+          of home advantage during the disruption, but it does not establish that
+          reduced stadium attendance was the cause.
+        </p>
+        <p>
+          The Bayesian model provides a second perspective by turning historical
+          results into predictive probabilities. On the 2025/26 holdout sample, it
+          performed better than the uniform baseline on both log-likelihood and
+          Brier score. Overall, the findings illustrate how probability and
+          statistical inference can be used to investigate patterns in sports data,
+          while also showing why conclusions must be considered alongside the
+          limits of the available data and model.
+        </p>
+      </section>
+
       <section className="source-panel">
         <div>
           <div className="eyebrow">DATA PROVENANCE</div>
