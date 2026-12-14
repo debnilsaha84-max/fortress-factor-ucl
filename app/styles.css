@@ -81,3 +81,9 @@ footer{display:flex;justify-content:space-between;gap:12px;padding-top:18px;colo
 .model-footnote{margin-top:13px;padding:14px;background:#17271b;border-left:2px solid #82c99a;border-radius:8px;color:#aebfb1;font-size:11px;line-height:1.7}
 .model-footnote b{color:#e0e9df}
 @media(max-width:700px){.model-explainer,.model-prob-grid,.evaluation-grid{grid-template-columns:1fr}}
+
+
+.conclusion-panel{border-color:#42664d;background:linear-gradient(145deg,#142b1e,#0d1b14);padding:24px 26px;margin-top:18px}
+.conclusion-panel h2{font-size:24px;margin:9px 0 13px;color:#eef5ec}
+.conclusion-panel p{max-width:980px;color:#b7c7ba;font-size:13px;line-height:1.8;margin:10px 0}
+@media(max-width:450px){.conclusion-panel{padding:18px}}
