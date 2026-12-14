@@ -116,9 +116,12 @@ An offline, interactive React study of UEFA Champions League home advantage acro
 
 ## Repository structure
 
-- `App.tsx` — main React application and default export
-- `data.json` — locally bundled season-level summaries and period labels\n- `matches.json` — match-level outcomes used for the Bayesian model and holdout evaluation
-- `styles.css` — responsive, locally bundled stylesheet
+- `app/App.tsx` — main React application and default export
+- `app/data.json` — locally bundled season-level summaries and period labels
+- `app/matches.json` — match-level outcomes used for the Bayesian model and holdout evaluation
+- `app/styles.css` — responsive, locally bundled stylesheet
+- `index.html` and `src/main.tsx` — Vite hosting entry points
+- `.github/workflows/deploy-pages.yml` — GitHub Pages deployment workflow
 - `package.json` — local development and build scripts
 - `tsconfig.json` — TypeScript configuration
 - `README.md` — project, data, method and limitation documentation
