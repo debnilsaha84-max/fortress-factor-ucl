@@ -86,6 +86,8 @@ For this dataset, the model gives a summed log₁₀ likelihood of approximately
 
 **Evaluation caveat:** The 2025/26 season is a chronological holdout, but it was designated after exploratory summaries of the dataset rather than being sealed in advance. Treat these scores as a transparent retrospective evaluation, not as a preregistered or fully untouched prospective test. The model is a simple categorical baseline and does not use team identities, ratings, venue characteristics or other match-level predictors.
 
+The Bayesian model achieved better predictive performance than the uniform baseline, producing lower log loss and Brier scores. This suggests that historical outcome frequencies provide useful predictive information compared with assigning equal probabilities to all three outcomes. However, this evaluation does not establish that the model is optimal or that its predictions will generalise equally well to future seasons.
+
 ## Use with the Stanford starter bundle
 
 1. Open the Stanford starter project supplied with the assignment.
