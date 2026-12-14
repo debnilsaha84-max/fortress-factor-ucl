@@ -42,7 +42,9 @@ The local season summaries and match-level outcomes were compiled from the publi
 
 OpenFootball publishes the dataset under a [CC0 1.0 Universal dedication](https://github.com/openfootball/champions-league/blob/master/LICENSE.md). The project bundles compact season summaries in `app/data.json` and match-level outcomes in `app/matches.json`; it does not download data when the app runs.
 
-The season files contain 96 group-stage matches per season through 2023/24 and 144 league-phase matches per season in 2024/25 and 2025/26. The 2024/25 competition format change is a comparability consideration when interpreting pooled results.
+The season files contain 96 group-stage matches per season through 2023/24 and 144 league-phase matches per season in 2024/25 and 2025/26.
+
+The UEFA Champions League introduced a new league-phase format in 2024/25, replacing the traditional group stage. Although both formats provide home and away match outcomes, differences in competition structure and scheduling may influence the distribution of results. Therefore, comparisons involving later seasons should be interpreted with this structural change in mind.
 
 ## Period definitions
 
