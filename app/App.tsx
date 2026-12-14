@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import {
-  Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer,
+  Bar, BarChart, CartesianGrid, ResponsiveContainer,
   Tooltip, XAxis, YAxis
 } from "recharts";
 import projectData from "./data.json";
@@ -217,7 +217,11 @@ export default function App() {
             <h2>How match outcomes are distributed</h2>
             <p>Each column shows the share of home wins, draws and away wins in that season.</p>
           </div>
-          <span className="chart-note">100% of selected matches</span>
+          <div className="chart-legend-key" aria-label="Chart legend">
+            <span><i className="legend-swatch home" />Home win</span>
+            <span><i className="legend-swatch draw" />Draw</span>
+            <span><i className="legend-swatch away" />Away win</span>
+          </div>
         </div>
         {chartRows.length > 0 ? (
           <div className="chart-container">
@@ -230,7 +234,6 @@ export default function App() {
                   formatter={(value, name) => [(Number(value) * 100).toFixed(1) + "%", String(name)]}
                   labelFormatter={label => "Season " + label}
                 />
-                <Legend wrapperStyle={{ fontSize: 16, color: "#c1cec4" }} />
                 <Bar dataKey="home" name="Home win" stackId="result" fill="#78c99b" />
                 <Bar dataKey="draw" name="Draw" stackId="result" fill="#d9b36a" />
                 <Bar dataKey="away" name="Away win" stackId="result" fill="#7d9bb7" radius={[4, 4, 0, 0]} />
