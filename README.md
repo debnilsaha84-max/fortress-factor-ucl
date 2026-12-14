@@ -68,7 +68,25 @@ The app calculates a **95% Wilson confidence interval** for the observed home-wi
 
 These intervals quantify sampling uncertainty under the chosen model; they do not remove bias, account for every confounder, or establish causality.
 
-## Bayesian model and evaluation\n\nThe model treats each match result as one of three categorical outcomes: home win (H), draw (D), or away win (A). It uses a symmetric Dirichlet(1, 1, 1) prior. For training counts \\(n_H,n_D,n_A\\), the posterior predictive probability is \\(P(k\\mid D)=(n_k+1)/(N+3)\\).\n\nThe chronological split uses 2015/16–2024/25 for model fitting (1,008 matches) and 2025/26 as a separate 144-match evaluation season. Test performance is reported with average log loss and the multiclass Brier score. Log loss is compared with a uniform 1/3–1/3–1/3 baseline. Lower scores indicate better probabilistic predictions.\n\n## Use with the Stanford starter bundle
+## Bayesian model and evaluation
+
+Each match result is modelled as one of three categorical outcomes: home win (H), draw (D), or away win (A). The model uses a symmetric Dirichlet(1, 1, 1) prior. Given training counts `n_H`, `n_D` and `n_A`, the posterior predictive probability is:
+
+`P(k | D) = (n_k + 1) / (N + 3)`
+
+The chronological split fits the model on 2015/16–2024/25 (1,008 matches) and evaluates it on the subsequent 2025/26 season (144 matches). The holdout outcomes are not used to estimate the displayed probabilities.
+
+Three evaluation measures are shown against a uniform 1/3–1/3–1/3 baseline:
+
+- **Summed log₁₀ likelihood:** sum of the log₁₀ probability assigned to each observed test outcome; higher (less negative) is better.
+- **Mean log loss:** average negative natural-log probability per match, measured in nats; lower is better.
+- **Multiclass Brier score:** mean squared error across the three outcome probabilities; lower is better.
+
+For this dataset, the model gives a summed log₁₀ likelihood of approximately **−63.94** (uniform: **−68.71**), mean log loss of **1.022** nats per match (uniform: **1.099**), and Brier score of **0.617** (uniform: **0.667**).
+
+**Evaluation caveat:** The 2025/26 season is a chronological holdout, but it was designated after exploratory summaries of the dataset rather than being sealed in advance. Treat these scores as a transparent retrospective evaluation, not as a preregistered or fully untouched prospective test. The model is a simple categorical baseline and does not use team identities, ratings, venue characteristics or other match-level predictors.
+
+## Use with the Stanford starter bundle
 
 1. Open the Stanford starter project supplied with the assignment.
 2. Put `App.tsx`, `data.json`, `matches.json` and `styles.css` in the required application folder, keeping `App.tsx` at the root of that folder.
@@ -76,7 +94,7 @@ These intervals quantify sampling uncertainty under the chosen model; they do no
 4. Run the starter bundle's provided checker (`node tools/check.mjs`) from the starter project root.
 5. Use the starter's preview/submission flow and resolve any checker messages before submitting.
 
-The Stanford starter provides the execution environment. This repository intentionally does not add a standalone HTML page or external runtime service.
+The Stanford starter provides the submission execution environment. The repository also includes a Vite entry point and GitHub Pages workflow for a separately hosted demonstration; that deployment does not change the Stanford starter's submission requirements.
 
 ## Stanford project constraints
 
