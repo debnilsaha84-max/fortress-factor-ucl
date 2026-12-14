@@ -1,3 +1,7 @@
+export default function App() {
+  return <AppContent />;
+}
+
 import React, { useMemo, useState } from "react";
 import {
   Bar, BarChart, CartesianGrid, ResponsiveContainer,
@@ -86,7 +90,7 @@ function homeAwayGap(t: Totals) {
   return { estimate, low: estimate - 1.96 * standardError, high: estimate + 1.96 * standardError };
 }
 
-export default function App() {
+function AppContent() {
   const [periodFilter, setPeriodFilter] = useState("all");
   const [seasonFilter, setSeasonFilter] = useState("all");
 
